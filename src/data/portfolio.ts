@@ -8,7 +8,6 @@ export type Project = {
   url?: string;
   internalRoute?: string;
   linkLabel?: string;
-  image?: string;
 };
 
 export const projects: Project[] = [
@@ -20,8 +19,7 @@ export const projects: Project[] = [
       "Plateforme communautaire de compétition : classements et statistiques avancées en temps réel, Academy, replays avec votes, cloud gaming et intégration Twitch pour suivre les duels en direct.",
     stack: ["Node.js / REST API", "Canvas & Data Viz", "Twitch API", "Replays & Votes", "Cloudflare"],
     status: "live",
-    url: "https://pes.balboing.com/",
-    image: "/projects/fl27-duel-arena.webp"
+    url: "https://pes.balboing.com/"
   },
   {
     name: "Arenozen",
@@ -31,8 +29,7 @@ export const projects: Project[] = [
       "Site vitrine professionnel : identité visuelle sur mesure, design responsive, SEO technique et infrastructure haute disponibilité derrière Cloudflare.",
     stack: ["HTML / CSS / JavaScript", "Identité visuelle", "SEO technique", "Cloudflare CDN / SSL", "Haute disponibilité"],
     status: "live",
-    url: "https://arenozen.atsetop.be/",
-    image: "/projects/arenozen.webp"
+    url: "https://arenozen.atsetop.be/"
   },
   {
     name: "OpenRoute Optimizer",

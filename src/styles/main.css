@@ -384,16 +384,6 @@ a {
   flex-direction: column;
 }
 
-.project-card__media {
-  display: block;
-  width: calc(100% + 3rem);
-  height: auto;
-  margin: -1.5rem -1.5rem 1.4rem;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-bottom: 1px solid var(--line);
-}
-
 .project-card__topline {
   display: flex;
   justify-content: space-between;

@@ -92,11 +92,6 @@ export function mountUI(root: HTMLElement) {
             .map(
               (project) => `
                 <article class="project-card glass-card" data-project="${project.slug}">
-                  ${
-                    project.image
-                      ? `<img class="project-card__media" src="${project.image}" alt="Aperçu du site ${project.name}" width="1200" height="750" loading="lazy" decoding="async" />`
-                      : ""
-                  }
                   <div class="project-card__topline">
                     <span>${project.category}</span>
                     <span class="project-status project-status--${project.status}">
