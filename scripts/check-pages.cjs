@@ -12,7 +12,7 @@ const fs = require('node:fs');
     page.on('console', m => { if (m.type() === 'error') errors.push(`${m.text()} (${m.location().url})`); });
     page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
     await page.goto(base + '/', { waitUntil: 'networkidle' });
-    assert.equal(await page.locator('.project-card').count(), 14);
+    assert.equal(await page.locator('.project-card').count(), 16);
     const openroute = page.locator('[data-project="openroute-optimizer"]');
     assert.equal(await openroute.getByRole('heading').textContent(), 'OpenRoute Optimizer');
     assert.equal(await openroute.getByRole('link').getAttribute('href'), 'https://deliver.atsetop.be');
@@ -21,7 +21,7 @@ const fs = require('node:fs');
     await tile.screenshot({ path: '/tmp/matsetop-tuile-4d.png' });
     await tile.getByRole('link').click();
     await page.waitForURL(base + '/4dlinestudio/');
-    results.push('Portfolio principal : 13 tuiles, dont la nouvelle tuile vers /4dlinestudio/.');
+    results.push('Portfolio principal : 16 tuiles, dont la tuile vers /4dlinestudio/.');
     const frame = page.locator('#scene-frame');
     const viewer = page.locator('#project-model');
     for (const id of ['studio', 'van', 'studio']) {

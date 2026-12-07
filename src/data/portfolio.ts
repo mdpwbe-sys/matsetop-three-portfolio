@@ -8,9 +8,32 @@ export type Project = {
   url?: string;
   internalRoute?: string;
   linkLabel?: string;
+  image?: string;
 };
 
 export const projects: Project[] = [
+  {
+    name: "FL27 Duel Arena",
+    slug: "fl27-duel-arena",
+    category: "Gaming & Compétition Communautaire",
+    description:
+      "Plateforme communautaire de compétition : classements et statistiques avancées en temps réel, Academy, replays avec votes, cloud gaming et intégration Twitch pour suivre les duels en direct.",
+    stack: ["Node.js / REST API", "Canvas & Data Viz", "Twitch API", "Replays & Votes", "Cloudflare"],
+    status: "live",
+    url: "https://pes.balboing.com/",
+    image: "/projects/fl27-duel-arena.webp"
+  },
+  {
+    name: "Arenozen",
+    slug: "arenozen",
+    category: "Site Vitrine & Identité Visuelle",
+    description:
+      "Site vitrine professionnel : identité visuelle sur mesure, design responsive, SEO technique et infrastructure haute disponibilité derrière Cloudflare.",
+    stack: ["HTML / CSS / JavaScript", "Identité visuelle", "SEO technique", "Cloudflare CDN / SSL", "Haute disponibilité"],
+    status: "live",
+    url: "https://arenozen.atsetop.be/",
+    image: "/projects/arenozen.webp"
+  },
   {
     name: "OpenRoute Optimizer",
     slug: "openroute-optimizer",
