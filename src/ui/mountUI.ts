@@ -14,7 +14,7 @@ export function mountUI(root: HTMLElement) {
       <nav class="nav" aria-label="Navigation principale">
         <a href="#projects">Projets</a>
         <a href="#services">Services</a>
-        <a href="/homelab.html">Homelab Lab ↗</a>
+        <a href="/homelab.html">Fleet / NEXUS ↗</a>
         <a href="#about">Profil</a>
         <button class="origin-audio" type="button" aria-label="Ambiance sonore" aria-pressed="false" hidden>
           <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -59,7 +59,7 @@ export function mountUI(root: HTMLElement) {
                 <path d="M12 2v19M4 13l8 8 8-8"/>
               </svg>
             </a>
-            <a class="button button--ghost" href="/homelab.html">Étude de Cas Homelab ↗</a>
+            <a class="button button--ghost" href="/homelab.html">Étude de cas Fleet ↗</a>
           </div>
 
           <div class="hero__meta">
@@ -150,7 +150,7 @@ export function mountUI(root: HTMLElement) {
 
         <div class="about-copy">
           <p>
-            À l'intersection du support IT, de l'administration systèmes/réseaux (Homelab WSL2, DNS local home.arpa, microservices)
+            À l'intersection du support IT, de l'administration systèmes/réseaux (Linux multi-nœuds, DNS local et supervision)
             et de l'assistance numérique technique. Mon objectif : résoudre rapidement les incidents, automatiser les flux de travail
             et concevoir des solutions opérationnelles pérennes.
           </p>

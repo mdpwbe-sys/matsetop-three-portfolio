@@ -12,6 +12,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "ATSETOP Fleet · NEXUS",
+    slug: "wsl-homelab-infrastructure",
+    category: "Infrastructure · Supervision · DNS",
+    description: "D’un homelab WSL2 à une infrastructure Linux multi-nœuds : hébergement public, supervision centralisée, DNS répliqué et secours du CV vérifié en recette.",
+    stack: ["Linux / Docker", "Prometheus / Uptime Kuma", "Technitium / DNSSEC", "Cloudflare Workers"],
+    status: "live",
+    internalRoute: "/homelab.html",
+    linkLabel: "Lire l’étude de cas ↗"
+  },
+  {
+    name: "PublicWatch Press & Balboing Radio",
+    slug: "publicwatch-press-radio",
+    category: "Publication web · Streaming audio",
+    description: "Diffusion du journal et du flux radio sur DCHOST : l’édition reste sur CORE et l’accès web au streaming reste authentifié.",
+    stack: ["Diffusion éditoriale", "Liquidsoap / Icecast", "Linux / systemd"],
+    status: "live",
+    internalRoute: "/homelab.html#publicwatch",
+    linkLabel: "Voir la migration ↗"
+  },
+  {
+    name: "Ouchen Hands · ARGUS · Goal",
+    slug: "ouchen-hands-argus-goal",
+    category: "R&D · Délégation contrôlée",
+    description: "Un prototype où les permissions sont contrôlées avant l’exécution d’une tâche. Deux exemples illustrent une demande autorisée, une autre refusée et la trace laissée par chacune.",
+    stack: ["MCP", "Règles d’accès", "Journal d’audit", "Objectifs persistants"],
+    status: "prototype",
+    internalRoute: "/homelab.html#ouchen",
+    linkLabel: "Voir la démo ↗"
+  },
+  {
     name: "FL27 Duel Arena",
     slug: "fl27-duel-arena",
     category: "Gaming & Compétition Communautaire",
@@ -42,11 +72,11 @@ export const projects: Project[] = [
     url: "https://deliver.atsetop.be"
   },
   {
-    name: "4D Line Concept — Studio 3D",
+    name: "4DLine Studio & Architect",
     slug: "4d-line-concept",
     category: "Visualisation & Modélisation 3D",
     description:
-      "Portfolio de valorisation visuelle : un appartement studio et un projet de van, présentés en rendus, vidéos et modèles 3D interactifs avec vues intérieures. Une approche des transformations entièrement virtuelles, sans exécution de travaux.",
+      "Rendus et modèles 3D interactifs pour un appartement et un projet de van. Prototype Architect : maquette navigable à partir de plans, avec génération assistée par IA et vérification manuelle. Ce n’est pas un relevé de chantier.",
     stack: ["SketchUp", "D5 Render", "WebGL / GLB", "Galeries & vidéo"],
     status: "prototype",
     url: "https://4dlinestudio.atsetop.be/",
@@ -71,16 +101,6 @@ export const projects: Project[] = [
     stack: ["phpBB / Node.js", "WebSockets", "P2P / WebRTC", "Storage"],
     status: "live",
     url: "https://forum.balboing.com"
-  },
-  {
-    name: "WSL Multi-Service Homelab",
-    slug: "wsl-homelab-infrastructure",
-    category: "Infrastructure & Networking",
-    description:
-      "Architecture Homelab hybride sous WSL2/Linux : orchestration de 50+ microservices (Activepieces, GLPI, Chevereto, WebODM, Home Assistant, Ollama), double reverse proxy SSL, zone DNS privée (home.arpa) et modèle zéro-confiance.",
-    stack: ["WSL2", "Docker", "DNS / home.arpa", "Caddy / Traefik", "WireGuard", "Activepieces", "Uptime Kuma"],
-    status: "live",
-    internalRoute: "/homelab.html"
   },
   {
     name: "SafeDrag",
@@ -113,13 +133,13 @@ export const projects: Project[] = [
     url: "https://cv.atsetop.be/"
   },
   {
-    name: "Jarvis / AI Lab",
+    name: "JARVIS HOLO · MARK IX",
     slug: "jarvis-ai-lab",
     category: "AI & Automation",
     description:
-      "Suite complète d'assistance IA autonome locale, orchestration d'agents (OpenClaw), contrôle KVM, clients Desktop et Mobile iOS.",
-    stack: ["Python", "Ollama", "Electron", "React Native", "KVM"],
-    status: "live",
+      "Prototype d’assistant vocal local sur FUJI : une présence 3D intégrée au bureau, une voix synthétisée en local et une délégation à Hermes. Le lien présente le dépôt de la famille Jarvis.",
+    stack: ["Rust / EGL", "Wayland", "Pocket TTS", "Ollama / Hermes"],
+    status: "prototype",
     url: "https://github.com/mdpwbe-sys/Jarvis.package"
   },
   {

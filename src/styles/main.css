@@ -992,3 +992,14 @@ footer {
   .homelab-page .lab-index { margin-bottom: 2.5rem; }
   .homelab-page .case-study-section h2 { font-size: 1.5rem; }
 }
+
+/* Étude Fleet : ajouts locaux à la page Homelab. */
+.homelab-page .fleet-overview,
+.homelab-page .fleet-proof { margin: 1.4rem 0; }
+.homelab-page .fleet-overview .lab-flows { margin-top: 1rem; }
+.homelab-page .fleet-overview article p { margin-bottom: 0; }
+.homelab-page .fleet-proof img { display: block; width: 100%; height: auto; border: 1px solid rgba(115, 214, 235, .26); border-radius: .7rem; }
+.homelab-page .fleet-proof figcaption { margin-top: .6rem; font-size: .88rem; }
+.homelab-page .ouchen-demo summary { cursor: pointer; font-weight: 650; }
+.homelab-page .ouchen-demo code { display: block; overflow-wrap: anywhere; }
+.homelab-page .ouchen-demo summary:focus-visible { outline: 2px solid #78dff0; outline-offset: .25rem; }
