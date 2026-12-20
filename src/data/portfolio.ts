@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Portfolio de valorisation visuelle : un appartement studio et un projet de van, présentés en rendus, vidéos et modèles 3D interactifs avec vues intérieures. Une approche des transformations entièrement virtuelles, sans exécution de travaux.",
     stack: ["SketchUp", "D5 Render", "WebGL / GLB", "Galeries & vidéo"],
     status: "prototype",
-    internalRoute: "/4dlinestudio/",
+    url: "https://4dlinestudio.atsetop.be/",
     linkLabel: "Découvrir le studio ↗"
   },
   {
@@ -63,17 +63,7 @@ export const projects: Project[] = [
     url: "https://atsetop.be"
   },
   {
-    name: "GLPI Custom IT Service Desk",
-    slug: "glpi-custom-helpdesk",
-    category: "IT Service Management",
-    description:
-      "Déploiement et personnalisation intégrale d'un Helpdesk GLPI sur mesure : gestion de parc d'équipements, SLA, formulaires de tickets automatisés et flux d'escalade.",
-    stack: ["GLPI", "ITIL", "MariaDB", "PHP", "Linux / Docker"],
-    status: "live",
-    url: "https://helpdesk.balboing.com"
-  },
-  {
-    name: "CollabVault & Remote Hub",
+    name: "Balboing Forum",
     slug: "collabvault-remote-hub",
     category: "Collaborative Platform & Media",
     description:
@@ -120,7 +110,7 @@ export const projects: Project[] = [
       "Portail de CV sécurisé avec chiffrement côté client et contrôle d'accès sécurisé aux données personnelles.",
     stack: ["Web Crypto", "AES-GCM", "PBKDF2", "Frontend"],
     status: "live",
-    url: "https://cv-mdp.netlify.app"
+    url: "https://cv.atsetop.be/"
   },
   {
     name: "Jarvis / AI Lab",
@@ -150,7 +140,7 @@ export const projects: Project[] = [
       "Application de trading de marché et cartographie spatiale 3D temps réel pour EVE Online : analyse d'ordres multi-personnages (ESI OAuth2), flux de combat zKillboard/R2Z2 et moteur de routage sécurisé.",
     stack: ["Python 3.14", "EVE Online ESI", "SQLite WAL", "Three.js / 3D Map", "AsyncIO"],
     status: "live",
-    url: "https://github.com/mdpwbe-sys/mmd-public-trader"
+    url: "https://github.com/mdpwbe-sys/mmd-alpha"
   },
   {
     name: "Pro-ID’Studio (CardStudio)",
