@@ -190,7 +190,17 @@ export class BrandCore {
     this.mainGroup.add(particles);
 
     this.bindEvents();
-    this.clock.start();
+    this.start();
+  }
+
+  pause() {
+    cancelAnimationFrame(this.animationFrame);
+    this.animationFrame = 0;
+  }
+
+  start() {
+    if (this.animationFrame) return;
+    this.clock.getDelta();
     this.animate();
   }
 

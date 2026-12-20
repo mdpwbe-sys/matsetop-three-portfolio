@@ -1,0 +1,25 @@
+<svg id="matsetop" viewBox="0 0 800 102" xmlns="http://www.w3.org/2000/svg">
+  <title>Matsetop</title>
+  <defs>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="8" y2="99">
+      <stop offset="0" stop-color="#f8fcff"/>
+      <stop offset=".20" stop-color="#e6ebf0"/>
+      <stop offset=".36" stop-color="#ffffff"/>
+      <stop offset=".51" stop-color="#d0d5da"/>
+      <stop offset=".58" stop-color="#8f99a1"/>
+      <stop offset=".75" stop-color="#6b747c"/>
+      <stop offset=".85" stop-color="#c3cdd4"/>
+      <stop offset="1" stop-color="#89959f"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#silver)" fill-rule="evenodd" stroke="#f1f7fa" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M10 80V9H22L65 49L108 9H120V80H106V29L65 67L24 29V80Z"/>
+    <path d="M224 25V80H211V73Q204 80 192 80H166C148 80 137 70 137 52.5S148 25 166 25H192Q205 25 211 32V25Z M167 36C156 36 151 42 151 52.5S156 69 167 69H193C205 69 211 64 211 52.5S205 36 193 36Z"/>
+    <path d="M239 25H252V10H266V25H305V36H266V57Q266 69 279 69H307V80H278Q252 80 252 58V36H239Z"/>
+    <path d="M400 25V36H344Q336 36 336 41.5Q336 47 344 47H382Q402 47 402 63Q402 80 381 80H323V69H381Q389 69 389 63.5Q389 58 381 58H343Q322 58 322 42Q322 25 343 25Z"/>
+    <path d="M503 58H433Q434 69 449 69H500V80H448Q419 80 419 52.5Q419 25 448 25H476Q503 25 503 50Z M433 48H490Q489 36 475 36H449Q435 36 433 48Z"/>
+    <path d="M518 25H531V10H545V25H584V36H545V57Q545 69 558 69H586V80H557Q531 80 531 58V36H518Z"/>
+    <path d="M631 25H659C679 25 689 35 689 52.5S679 80 659 80H631C611 80 601 70 601 52.5S611 25 631 25Z M631 36C620 36 615 42 615 52.5S620 69 631 69H659C670 69 675 63 675 52.5S670 36 659 36Z"/>
+    <path d="M706 98V25H719V32Q726 25 738 25H764C782 25 793 35 793 52.5S782 80 764 80H738Q725 80 720 73V98Z M737 36C725 36 719 41 719 52.5S725 69 737 69H763C774 69 779 63 779 52.5S774 36 763 36Z"/>
+  </g>
+</svg>

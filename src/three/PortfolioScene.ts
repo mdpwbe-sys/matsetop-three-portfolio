@@ -367,8 +367,14 @@ export class PortfolioScene {
   };
 
   start() {
-    this.clock.start();
+    if (this.animationFrame) return;
+    this.onScroll();
     this.animate();
+  }
+
+  pause() {
+    cancelAnimationFrame(this.animationFrame);
+    this.animationFrame = 0;
   }
 
   private animate = () => {
