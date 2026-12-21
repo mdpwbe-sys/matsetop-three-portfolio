@@ -8,6 +8,7 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
   const slot = hero.querySelector<HTMLElement>(".origin-mark")!;
   const copy = hero.querySelector<HTMLElement>(".hero__content")!;
   const source = slot.querySelector("img")!;
+  const stars = slot.querySelector<HTMLImageElement>(".origin-stars")!;
   const canvas = hero.querySelector<HTMLCanvasElement>("#origin")!;
   const lifetime = new AbortController();
   const { signal } = lifetime;
@@ -115,11 +116,11 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
     if (reduce.matches) return fallback();
     const request = ++generation;
     try {
-      await source.decode();
+      await Promise.all([source.decode(), stars.decode()]);
       if (signal.aborted || request !== generation || scene) return;
       const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
       if (!gl || gl.isContextLost()) return fallback();
-      const prepared = await createScene(gl, source);
+      const prepared = await createScene(gl, source, stars);
       if (signal.aborted || request !== generation) {
         prepared.dispose();
         return;

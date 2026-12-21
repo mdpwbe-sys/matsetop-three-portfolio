@@ -40,6 +40,7 @@ main { overflow-x: clip; }
   filter: contrast(1.22) brightness(.93);
   clip-path: polygon(evenodd, 0 0,100% 0,100% 100%,0 100%,0 0,23% 69.5%,23% 79.4%,77% 79.4%,77% 69.5%,23% 69.5%);
 }
+.origin-stars { position: absolute; inset: 0; }
 #matsetop {
   position: absolute;
   width: 52.083333%;

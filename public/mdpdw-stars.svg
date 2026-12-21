@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <title>Matsetop — trois étoiles à six branches</title>
+  <!-- Same coordinates as the master WebP and the three moving accent masks. -->
+  <defs>
+    <linearGradient id="gold" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop stop-color="#fff5da"/>
+      <stop offset=".4" stop-color="#fffdf3"/>
+      <stop offset=".62" stop-color="#edcc98"/>
+      <stop offset="1" stop-color="#996a40"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop stop-color="#fff9ee"/>
+      <stop offset=".65" stop-color="#d8ac7b"/>
+      <stop offset="1" stop-color="#775338"/>
+    </linearGradient>
+    <radialGradient id="warm" gradientUnits="userSpaceOnUse" cx="-1" cy="-2" r="20">
+      <stop stop-color="#fff5d6"/>
+      <stop offset=".46" stop-color="#be935f"/>
+      <stop offset="1" stop-color="#846041"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop offset=".86" stop-color="#01060e"/>
+      <stop offset="1" stop-color="#01060e" stop-opacity="0"/>
+    </radialGradient>
+    <path id="outline" d="M0 -21 4 -6.93 18.19 -10.5 8 0 18.19 10.5 4 6.93 0 21 -4 6.93 -18.19 10.5 -8 0 -18.19 -10.5 -4 -6.93Z"/>
+    <g id="star" stroke-linejoin="round">
+      <circle r="23" fill="url(#shadow)"/>
+      <use xlink:href="#outline" fill="none" stroke="#01060d" stroke-width="1.25"/>
+      <use xlink:href="#outline" fill="url(#gold)" stroke="none"/>
+      <path fill="url(#warm)" d="M0 0 -4 -6.93 0 -21Z"/>
+      <path fill="#fffdf5" d="M0 0 4 -6.93 18.19 -10.5Z"/>
+      <path fill="#67462f" d="M0 0 18.19 -10.5 8 0Z"/>
+      <path fill="#ffefcf" d="M0 0 8 0 18.19 10.5Z"/>
+      <path fill="#5a3b28" d="M0 0 18.19 10.5 4 6.93Z"/>
+      <path fill="#ffedd1" d="M0 0 4 6.93 0 21Z"/>
+      <path fill="#553827" d="M0 0 0 21 -4 6.93Z"/>
+      <path fill="url(#warm)" d="M0 0 -4 6.93 -18.19 10.5Z"/>
+      <path fill="#513426" d="M0 0 -18.19 10.5 -8 0Z"/>
+      <path fill="#805938" d="M0 0 -8 0 -18.19 -10.5Z"/>
+      <use xlink:href="#outline" fill="none" stroke="url(#edge)" stroke-width=".58"/>
+    </g>
+  </defs>
+  <use xlink:href="#star" transform="translate(768 128)"/>
+  <use xlink:href="#star" transform="translate(535.5 242) scale(.83)"/>
+  <use xlink:href="#star" transform="translate(1000.5 242) scale(.83)"/>
+</svg>

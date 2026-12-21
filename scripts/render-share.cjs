@@ -5,6 +5,7 @@ const { readFile } = require('node:fs/promises');
 
 async function render() {
   const logo = await readFile('public/mdpdw_logo.webp', 'base64');
+  const inlay = await readFile('public/mdpdw-stars.svg', 'base64');
   const name = await readFile('src/origin/wordmark.svg', 'utf8');
   // Fixed positions keep the sky identical between renders.
   let seed = 317831;
@@ -33,13 +34,15 @@ async function render() {
           box-shadow: ${stars.join(',')};
         }
         /* Frame two regions of the untouched ORIGIN master at their native aspect ratio. */
-        img { position: absolute; left: 50%; transform: translateX(-50%); mix-blend-mode: screen; }
+        .crest, .earth { position: absolute; left: 50%; transform: translateX(-50%); mix-blend-mode: screen; }
         .crest {
           width: 724px; top: 17px; filter: contrast(1.17) brightness(.95);
           mask-image: radial-gradient(ellipse 42% 70% at 50% 41%, black 57%, transparent 100%),
                       linear-gradient(transparent, black 4.5% 67.5%, transparent 69.5%);
           mask-composite: intersect;
         }
+        .crest img { display: block; width: 100%; }
+        .crest img + img { position: absolute; inset: 0; }
         #matsetop { position: absolute; width: 560px; top: 365px; left: 320px; }
         body::before, body::after {
           content: ""; position: absolute; top: 396px; width: 96px; height: 2px;
@@ -56,7 +59,10 @@ async function render() {
         }
       </style>
       <div class="stars"></div>
-      <img class="crest" src="data:image/webp;base64,${logo}" alt="">
+      <div class="crest">
+        <img src="data:image/webp;base64,${logo}" alt="">
+        <img src="data:image/svg+xml;base64,${inlay}" alt="">
+      </div>
       ${name}
       <p>Support IT <span>·</span> Systèmes &amp; réseaux</p>
       <img class="earth" src="data:image/webp;base64,${logo}" alt="">

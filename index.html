@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/mdpdw_logo.webp" as="image" />
+    <link rel="preload" href="/mdpdw-stars.svg" as="image" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -20,7 +21,7 @@
       property="og:description"
       content="Support IT à Bruxelles, administration de systèmes et de réseaux, automatisation et développement d’outils sur mesure."
     />
-    <meta property="og:image" content="https://m.atsetop.be/matsetop-social.png" />
+    <meta property="og:image" content="https://m.atsetop.be/matsetop-social.png?v=2" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -29,7 +30,7 @@
       content="Blason de Matsetop au-dessus de la Terre de nuit — Support IT · Systèmes &amp; réseaux"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://m.atsetop.be/matsetop-social.png" />
+    <meta name="twitter:image" content="https://m.atsetop.be/matsetop-social.png?v=2" />
     <meta
       name="twitter:image:alt"
       content="Blason de Matsetop au-dessus de la Terre de nuit — Support IT · Systèmes &amp; réseaux"
@@ -58,7 +59,8 @@
         content: "";
         width: min(60vw, 32svh, 18rem);
         aspect-ratio: 1.25;
-        background: url("/mdpdw_logo.webp") center top / 172% auto;
+        background: url("/mdpdw-stars.svg") center top / 172% auto,
+                    url("/mdpdw_logo.webp") center top / 172% auto;
         filter: contrast(1.23) brightness(.93);
         mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
         mix-blend-mode: screen;

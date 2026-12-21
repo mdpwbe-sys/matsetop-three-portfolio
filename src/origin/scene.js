@@ -262,10 +262,19 @@ function makeWordmark(){
 /**
  * @param {WebGL2RenderingContext} gl
  * @param {HTMLImageElement} source
+ * @param {HTMLImageElement} starsImage
  */
-export async function createScene(gl,source){
-  // Rasterize the two canvas sources before issuing GPU shader work. Some
+export async function createScene(gl,source,starsImage){
+  // Rasterize the canvas sources before issuing GPU shader work. Some
   // drivers otherwise wait for pending links on the first 2D canvas fill.
+  // Composite once at the native resolution. The stars then follow the
+  // same accent masks and specular pass as the rest of the original crest.
+  const plate=document.createElement('canvas')
+  plate.width=source.naturalWidth
+  plate.height=source.naturalHeight
+  const ctx=plate.getContext('2d',{alpha:false})
+  ctx.drawImage(source,0,0)
+  ctx.drawImage(starsImage,0,0)
   const matte=makeMatte()
   const wordmark=makeWordmark()
   const parallel=gl.getExtension('KHR_parallel_shader_compile')
@@ -295,7 +304,7 @@ export async function createScene(gl,source){
   }
   let seed=317831
   function random(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
-  upload(0,source)
+  upload(0,plate)
   upload(1,matte)
   const noise=new Uint8Array(256*256)
   for(let i=0;i<noise.length;i++)noise[i]=random()*256

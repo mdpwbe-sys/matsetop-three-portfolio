@@ -30,6 +30,7 @@ export function mountUI(root: HTMLElement) {
         <div class="origin-mark" role="img" aria-label="Blason MDPDW de Matsetop au-dessus de la Terre de nuit. Tech, IT, Media, Drone, IA.">
           <div class="origin-poster" aria-hidden="true">
             <img src="/mdpdw_logo.webp" width="1536" height="1024" alt="" />
+            <img class="origin-stars" src="/mdpdw-stars.svg" width="1536" height="1024" alt="" />
             ${wordmark}
           </div>
         </div>
