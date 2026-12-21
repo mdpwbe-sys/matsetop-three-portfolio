@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio IT, systèmes, réseaux, automatisation et développement sur mesure."
+      content="Support IT à Bruxelles, administration de systèmes et de réseaux, automatisation et développement d’outils sur mesure."
     />
     <meta name="theme-color" content="#07090f" />
     <link rel="canonical" href="https://m.atsetop.be/" />
@@ -15,22 +15,78 @@
     <meta property="og:locale" content="fr_BE" />
     <meta property="og:url" content="https://m.atsetop.be/" />
     <meta property="og:site_name" content="Matsetop" />
-    <meta property="og:title" content="Matsetop — IT · Automation · Build" />
+    <meta property="og:title" content="Matsetop — Support IT · Systèmes &amp; réseaux" />
     <meta
       property="og:description"
-      content="Portfolio IT, systèmes, réseaux, automatisation et développement sur mesure."
+      content="Support IT à Bruxelles, administration de systèmes et de réseaux, automatisation et développement d’outils sur mesure."
     />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Matsetop — IT · Automation · Build" />
+    <meta property="og:image" content="https://m.atsetop.be/matsetop-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Blason de Matsetop au-dessus de la Terre de nuit — Support IT · Systèmes &amp; réseaux"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://m.atsetop.be/matsetop-social.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Blason de Matsetop au-dessus de la Terre de nuit — Support IT · Systèmes &amp; réseaux"
+    />
+    <meta name="twitter:title" content="Matsetop — Support IT · Systèmes &amp; réseaux" />
     <meta
       name="twitter:description"
-      content="Portfolio IT, systèmes, réseaux, automatisation et développement sur mesure."
+      content="Support IT à Bruxelles, administration de systèmes et de réseaux, automatisation et développement d’outils sur mesure."
     />
     <title>Matsetop — IT · Automation · Build</title>
+    <style>
+      /* Keep the initial profile readable even when the application cannot load. */
+      .profile {
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        min-height: 100svh;
+        box-sizing: border-box;
+        padding: 1.5rem;
+        text-align: center;
+        background: radial-gradient(ellipse at 50% 25%, #062139, #020812 75%);
+        color: #f5f8fb;
+        font: 1rem/1.55 system-ui, sans-serif;
+      }
+      .profile::before {
+        content: "";
+        width: min(60vw, 32svh, 18rem);
+        aspect-ratio: 1.25;
+        background: url("/mdpdw_logo.webp") center top / 172% auto;
+        filter: contrast(1.23) brightness(.93);
+        mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
+        mix-blend-mode: screen;
+      }
+      .profile h1 { margin: .5rem 0 0; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.2; }
+      .profile strong { color: #8be9ff; font-size: clamp(.91rem, 3vw, 1.24rem); }
+      .profile p { max-width: 46ch; color: #c5d6e5; text-wrap: balance; }
+      .profile a { padding: .7rem 1.25rem; background: #8be9ff; color: #061017; font-weight: 700; }
+      /* Avoid flashing a second layout while the module starts. */
+      @media (scripting: enabled) {
+        .profile { animation: wait-for-app .4s step-end; }
+        @keyframes wait-for-app { from { visibility: hidden; } to { visibility: visible; } }
+      }
+    </style>
   </head>
   <body>
     <canvas id="webgl" aria-hidden="true"></canvas>
-    <div id="app"></div>
+    <div id="app">
+      <main class="profile">
+        <h1>Matsetop</h1>
+        <strong>Support IT · Systèmes &amp; réseaux</strong>
+        <p>
+          Basé à Bruxelles, je résous les incidents informatiques, j’administre
+          les serveurs et j’automatise les tâches répétitives.
+        </p>
+        <a href="mailto:hello@atsetop.be">hello@atsetop.be</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
