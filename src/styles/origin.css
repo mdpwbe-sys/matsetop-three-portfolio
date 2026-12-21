@@ -111,40 +111,6 @@ main { overflow-x: clip; }
 .topbar { background: rgba(3, 10, 19, .72); }
 .no-webgl .brand__mark { background: url("/favicon.svg") center / cover; }
 .no-webgl #brand-core { visibility: hidden; }
-.origin-audio {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding: 0;
-  min-height: 44px;
-  color: inherit;
-  font: inherit;
-  font-size: .68rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-.origin-audio[hidden] { display: none; }
-.origin-audio:hover, .origin-audio[aria-pressed=true] { color: var(--cyan); }
-.waves { display: flex; align-items: center; gap: 3px; height: 24px; }
-.waves i { width: 1px; height: 4px; background: var(--cyan); }
-.waves i:nth-child(2) { height: 10px; animation-delay: -.43s; }
-.waves i:nth-child(3) { height: 16px; animation-delay: -.16s; }
-.waves i:nth-child(4) { height: 8px; animation-delay: -.6s; }
-.waves i:nth-child(5) { height: 19px; animation-delay: -.21s; }
-.waves i:nth-child(6) { height: 11px; animation-delay: -.45s; }
-@media (prefers-reduced-motion: no-preference) {
-  .origin-audio[aria-pressed=true] i {
-    animation-name: sound;
-    animation-duration: .75s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-  }
-}
-@keyframes sound { from { transform: scaleY(.35); } to { transform: scaleY(1.25); } }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
 #projects:focus { outline: none; }
 .section-heading > p:last-child { color: #b5c5d6; }
@@ -195,8 +161,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-
 }
 @media (max-width: 375px) {
   .brand { gap: .4rem; letter-spacing: .09em; }
-  .origin-audio { gap: .4rem; font-size: .6rem; }
-  .waves { gap: 2px; }
   .nav { gap: .75rem; }
   .nav__cta { padding: .6rem; }
   .hero__actions .button { font-size: .68rem; padding-inline: .42rem; }

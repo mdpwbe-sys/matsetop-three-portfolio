@@ -1,7 +1,7 @@
 import "./styles/main.css";
 import "./styles/origin.css";
-import { PortfolioScene } from "./three/PortfolioScene";
-import { BrandCore } from "./three/BrandCore";
+import type { PortfolioScene } from "./three/PortfolioScene";
+import type { BrandCore } from "./three/BrandCore";
 import { mountUI } from "./ui/mountUI";
 import { mountOrigin } from "./origin/mountOrigin";
 
@@ -19,6 +19,7 @@ const brandCanvas = document.querySelector<HTMLCanvasElement>("#brand-core")!;
 let scene: PortfolioScene | undefined;
 let brand: BrandCore | undefined;
 let backgroundVisible = false;
+let disposed = false;
 
 function updateMotion() {
   const enabled = !reduce.matches && !document.hidden;
@@ -28,10 +29,17 @@ function updateMotion() {
   else brand?.pause();
 }
 
-function prepareScenes() {
+async function prepareScenes() {
   if (!reduce.matches && !scene && !brand) {
     try {
-      // Three.js requires WebGL 2. Test the actual destination, not a spare context.
+      // Load Three.js alongside the intro, but avoid synchronous capability
+      // queries on a second context while ORIGIN is linking its shaders.
+      const [{ PortfolioScene }, { BrandCore }] = await Promise.all([
+        import("./three/PortfolioScene"),
+        import("./three/BrandCore"),
+        originReady
+      ]);
+      if (reduce.matches || scene || disposed) return;
       if (canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "high-performance" })) {
         scene = new PortfolioScene(canvas);
         brand = new BrandCore(brandCanvas);
@@ -44,7 +52,7 @@ function prepareScenes() {
   updateMotion();
 }
 
-mountOrigin(document.getElementById("home")!, visible => {
+const originReady = mountOrigin(document.getElementById("home")!, visible => {
   if (backgroundVisible === visible) return;
   backgroundVisible = visible;
   updateMotion();
@@ -54,6 +62,7 @@ reduce.addEventListener("change", prepareScenes);
 document.addEventListener("visibilitychange", updateMotion);
 window.addEventListener("pagehide", event => {
   if (event.persisted) return;
+  disposed = true;
   scene?.dispose();
   brand?.dispose();
 });

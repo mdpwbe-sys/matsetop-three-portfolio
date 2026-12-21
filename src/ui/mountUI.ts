@@ -16,10 +16,6 @@ export function mountUI(root: HTMLElement) {
         <a href="#services">Services</a>
         <a href="/homelab.html">Fleet / NEXUS ↗</a>
         <a href="#about">Profil</a>
-        <button class="origin-audio" type="button" aria-label="Ambiance sonore" aria-pressed="false" hidden>
-          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span>Son <span class="power">Off</span></span>
-        </button>
         <a class="nav__cta" href="#contact">Contact</a>
       </nav>
     </header>

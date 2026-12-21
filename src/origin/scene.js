@@ -218,12 +218,17 @@ function program(gl,vertex,fragment) {
     gl.deleteShader(sh)
   }
   gl.linkProgram(p)
+  return p
+}
+
+function uniforms(gl,p){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS)) {
     const log=gl.getAttachedShaders(p).map(s=>gl.getShaderInfoLog(s)).join(' ')
     throw Error(log+gl.getProgramInfoLog(p))
   }
   const u={}
-  for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+  const count=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)
+  for(let i=0;i<count;i++){
     const name=gl.getActiveUniform(p,i).name
     u[name]=gl.getUniformLocation(p,name)
   }
@@ -258,10 +263,19 @@ function makeWordmark(){
  * @param {WebGL2RenderingContext} gl
  * @param {HTMLImageElement} source
  */
-export function createScene(gl,source){
-  const space=program(gl,spaceVS,spaceFS)
-  const stars=program(gl,starVS,starFS)
-  const layers=program(gl,layerVS,layerFS)
+export async function createScene(gl,source){
+  // Rasterize the two canvas sources before issuing GPU shader work. Some
+  // drivers otherwise wait for pending links on the first 2D canvas fill.
+  const matte=makeMatte()
+  const wordmark=makeWordmark()
+  const parallel=gl.getExtension('KHR_parallel_shader_compile')
+  // Submit every link before querying results to avoid serial compilation.
+  const programs=[
+    program(gl,spaceVS,spaceFS),
+    program(gl,starVS,starFS),
+    program(gl,layerVS,layerFS)
+  ]
+  gl.flush()
   const textures=[]
   function upload(unit,image){
     const tex=gl.createTexture()
@@ -282,16 +296,41 @@ export function createScene(gl,source){
   let seed=317831
   function random(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
   upload(0,source)
-  upload(1,makeMatte())
-  upload(2,Uint8Array.from({length:65536},()=>random()*256))
-  upload(3,makeWordmark())
+  upload(1,matte)
+  const noise=new Uint8Array(256*256)
+  for(let i=0;i<noise.length;i++)noise[i]=random()*256
+  upload(2,noise)
+  upload(3,wordmark)
+  const seeds=new Float32Array(4*3200)
+  for(let i=0;i<seeds.length;i++)seeds[i]=random()
   const vbo=gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo)
-  gl.bufferData(gl.ARRAY_BUFFER,Float32Array.from({length:4*3200},random),gl.STATIC_DRAW)
+  gl.bufferData(gl.ARRAY_BUFFER,seeds,gl.STATIC_DRAW)
   gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0)
   gl.enableVertexAttribArray(0)
   gl.disable(gl.DEPTH_TEST)
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+  function dispose(){
+    for(const t of textures)gl.deleteTexture(t)
+    for(const p of programs)gl.deleteProgram(p)
+    gl.deleteBuffer(vbo)
+  }
+  let linked
+  try{
+    if(parallel){
+      // A broken completion hint must never leave the intro waiting forever.
+      const pending=p=>!gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR)
+      for(let i=0;i<120 && !gl.isContextLost() && programs.some(pending);i++){
+        await new Promise(resolve=>setTimeout(resolve,8))
+      }
+    }
+    if(gl.isContextLost())throw Error('WebGL context lost')
+    linked=programs.map(p=>uniforms(gl,p))
+  }catch(error){
+    dispose()
+    throw error
+  }
+  const [space,stars,layers]=linked
   // The hero grid supplies the same anchor to the poster and the GPU.
   // Only the emblem moves to that anchor. Earth keeps its original projection.
   function draw({w,h,dpr,intro,scroll,elapsed,drift,centerX,centerY,scale,horizon,stacked,copyEdge,offset}){
@@ -396,12 +435,5 @@ export function createScene(gl,source){
     layer(7,[282,813,972,42],strap,[centerX,typeY+scale*26*(1-strap),scale*(1+.14*retreat),703])
     layer(0,[0,851,1536,173],earth,[w/2,altitude,earthScale*(1-.027*settle+.027*scroll),885],undefined,[768,885],undefined,exit,earthRoll)
   }
-  return {
-    draw,
-    dispose(){
-      for(const t of textures)gl.deleteTexture(t)
-      for(const obj of [space,stars,layers])gl.deleteProgram(obj.p)
-      gl.deleteBuffer(vbo)
-    }
-  }
+  return {draw,dispose}
 }

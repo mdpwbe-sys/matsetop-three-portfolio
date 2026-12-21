@@ -1,6 +1,5 @@
 import { clamp, smooth } from "./layers.js";
 import { createScene } from "./scene.js";
-import { setupAudio } from "./sound.js";
 
 // Keep the projection in sync with the real grid, including text zoom, narrow
 // phones and landscape. The page itself scrolls freely, even during assembly.
@@ -10,14 +9,13 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
   const copy = hero.querySelector<HTMLElement>(".hero__content")!;
   const source = slot.querySelector("img")!;
   const canvas = hero.querySelector<HTMLCanvasElement>("#origin")!;
-  const button = document.querySelector<HTMLButtonElement>(".origin-audio")!;
   const lifetime = new AbortController();
   const { signal } = lifetime;
-  const syncAudio = setupAudio(button, signal);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const target = [0, 0];
   const drift = [0, 0];
-  let scene: ReturnType<typeof createScene> | undefined;
+  let scene: Awaited<ReturnType<typeof createScene>> | undefined;
+  let generation = 0;
   let frame = 0;
   let epoch: number | undefined;
   let lastTime = 0;
@@ -80,7 +78,6 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
       sky.style.opacity = String(opacity);
       onBackground(y > .39);
     }
-    syncAudio({ intro, scroll });
     if (y >= .9) {
       lastTime = 0;
       return;
@@ -102,6 +99,7 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
   }
 
   function fallback() {
+    generation++;
     cancelAnimationFrame(frame);
     frame = 0;
     scene?.dispose();
@@ -115,16 +113,23 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
 
   async function boot() {
     if (reduce.matches) return fallback();
+    const request = ++generation;
     try {
       await source.decode();
-      if (signal.aborted || reduce.matches || scene) return;
+      if (signal.aborted || request !== generation || scene) return;
       const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false });
       if (!gl || gl.isContextLost()) return fallback();
-      scene = createScene(gl, source);
+      const prepared = await createScene(gl, source);
+      if (signal.aborted || request !== generation) {
+        prepared.dispose();
+        return;
+      }
+      scene = prepared;
       if (window.scrollY > 0 || (location.hash && location.hash !== "#home")) intro = 1;
       hero.dataset.mode = "webgl";
       measure();
     } catch (error) {
+      if (signal.aborted || request !== generation) return;
       console.warn("ORIGIN — affichage statique", error);
       fallback();
     }
@@ -162,5 +167,5 @@ export function mountOrigin(hero: HTMLElement, onBackground: (visible: boolean) 
     cancelAnimationFrame(frame);
     scene?.dispose();
   }, { signal });
-  boot();
+  return boot();
 }

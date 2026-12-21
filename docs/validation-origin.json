@@ -1,0 +1,533 @@
+{
+  "baseline": "4fd2676211e7291932e62a1d96411c7548c22b8c",
+  "test": "scripts/bench-origin.cjs",
+  "testSha256": "9b3c7397c35d03d36739cff22b677900a0b219133d3b4a5d9eb6436a459be959",
+  "logoSha256": "4502ce7cfe49569b197514fccc4ee0928cf936bdd3ccc1bcc3b42427864a411c",
+  "environment": {
+    "chromium": "159.0.8154.58",
+    "playwrightCore": "1.58.2",
+    "node": "v26.13.1",
+    "vite": "7.3.6",
+    "timingRenderer": "ANGLE OpenGL, NVIDIA GeForce RTX 3090",
+    "source": "Vite preview on loopback, production build",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "method": [
+    "Seven fresh browser processes per build. Each visits the home page twice. Medians in milliseconds.",
+    "fcp is first contentful paint. origin and brand-core are the first submitted draw for each canvas. ready is the next animation frame after both draws, not GPU completion.",
+    "shaderWait counts synchronous time inside ORIGIN getProgramParameter calls, not total GPU compile time. longestTask is the largest main-thread long task observed at startup.",
+    "Separate visual comparison in Chromium SwiftShader with seeded randomness, controlled frame times, native screenshots and no pixel tolerance. Desktop 1440x900 DPR 1 and mobile 390x844 DPR 2.",
+    "Compare the optimization to the original with the button present and hidden, then compare the silent build to the original with only the button hidden. Markup hashes exclude the sound control and whitespace between tags."
+  ],
+  "timings": {
+    "baseline": {
+      "medianMs": {
+        "cold": {
+          "shaderWait": 173.5,
+          "longestTask": 349,
+          "brand-core": 347.1,
+          "origin": 625.6,
+          "ready": 628.2,
+          "fcp": 520
+        },
+        "warm": {
+          "shaderWait": 2.1,
+          "longestTask": 264,
+          "brand-core": 266.7,
+          "origin": 340.3,
+          "ready": 345.1,
+          "fcp": 300
+        }
+      },
+      "cold": {
+        "shaderWait": [
+          179.6,
+          173.5,
+          175.1,
+          174.9,
+          172.3,
+          157.9,
+          109.1
+        ],
+        "longestTask": [
+          381,
+          292,
+          357,
+          349,
+          296,
+          311,
+          363
+        ],
+        "brand-core": [
+          395,
+          297.8,
+          361.3,
+          347.1,
+          298.5,
+          321.2,
+          363.5
+        ],
+        "origin": [
+          694.4,
+          580.8,
+          652.2,
+          637.6,
+          576.1,
+          612.6,
+          625.6
+        ],
+        "ready": [
+          697.3,
+          583.5,
+          654.6,
+          641.3,
+          578.6,
+          614.9,
+          628.2
+        ],
+        "fcp": [
+          484,
+          524,
+          596,
+          576,
+          520,
+          400,
+          464
+        ]
+      },
+      "warm": {
+        "shaderWait": [
+          2,
+          3,
+          7.1,
+          2,
+          2.3,
+          2,
+          2.1
+        ],
+        "longestTask": [
+          266,
+          259,
+          264,
+          264,
+          270,
+          263,
+          260
+        ],
+        "brand-core": [
+          268.3,
+          271.4,
+          263.1,
+          262.1,
+          277.1,
+          266.7,
+          262.2
+        ],
+        "origin": [
+          357.2,
+          339,
+          340.2,
+          337.7,
+          365.2,
+          342.1,
+          340.3
+        ],
+        "ready": [
+          361,
+          340.7,
+          345.1,
+          342.4,
+          366.9,
+          346.2,
+          343.2
+        ],
+        "fcp": [
+          308,
+          312,
+          300,
+          300,
+          320,
+          300,
+          296
+        ]
+      }
+    },
+    "performanceOnly": {
+      "medianMs": {
+        "cold": {
+          "shaderWait": 0.1,
+          "longestTask": 317,
+          "brand-core": 580.9,
+          "origin": 611.2,
+          "ready": 613.1,
+          "fcp": 136
+        },
+        "warm": {
+          "shaderWait": 0.1,
+          "longestTask": 71,
+          "brand-core": 322.3,
+          "origin": 338.1,
+          "ready": 339.8,
+          "fcp": 84
+        }
+      },
+      "cold": {
+        "shaderWait": [
+          0,
+          0,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "longestTask": [
+          357,
+          315,
+          294,
+          317,
+          309,
+          364,
+          326
+        ],
+        "brand-core": [
+          629.9,
+          536,
+          565.8,
+          586.2,
+          544,
+          580.9,
+          594.2
+        ],
+        "origin": [
+          662.1,
+          568.9,
+          605.6,
+          620.9,
+          576.3,
+          611.2,
+          625.5
+        ],
+        "ready": [
+          664,
+          573.3,
+          607.7,
+          623.7,
+          578.2,
+          613.1,
+          627.5
+        ],
+        "fcp": [
+          136,
+          140,
+          136,
+          136,
+          148,
+          128,
+          132
+        ]
+      },
+      "warm": {
+        "shaderWait": [
+          0.2,
+          0.1,
+          0.1,
+          0.2,
+          0,
+          0.1,
+          0.3
+        ],
+        "longestTask": [
+          67,
+          68,
+          74,
+          60,
+          71,
+          301,
+          71
+        ],
+        "brand-core": [
+          328.8,
+          303.4,
+          324,
+          317.5,
+          148.8,
+          377.4,
+          322.3
+        ],
+        "origin": [
+          342.1,
+          317.3,
+          338.1,
+          332.7,
+          163.8,
+          394.6,
+          338.8
+        ],
+        "ready": [
+          343.8,
+          319,
+          339.8,
+          334.3,
+          165.2,
+          396.9,
+          340.8
+        ],
+        "fcp": [
+          60,
+          268,
+          48,
+          60,
+          88,
+          84,
+          264
+        ]
+      }
+    },
+    "silent": {
+      "medianMs": {
+        "cold": {
+          "shaderWait": 0.1,
+          "longestTask": 301,
+          "brand-core": 580.6,
+          "origin": 613,
+          "ready": 614.9,
+          "fcp": 128
+        },
+        "warm": {
+          "shaderWait": 0.1,
+          "longestTask": 59,
+          "brand-core": 293.6,
+          "origin": 308.6,
+          "ready": 310.6,
+          "fcp": 92
+        }
+      },
+      "cold": {
+        "shaderWait": [
+          0.2,
+          0,
+          0,
+          0.1,
+          0,
+          0.1,
+          0.1
+        ],
+        "longestTask": [
+          341,
+          338,
+          299,
+          262,
+          341,
+          299,
+          301
+        ],
+        "brand-core": [
+          618.7,
+          596.9,
+          575.5,
+          552.9,
+          607.3,
+          580.6,
+          573.8
+        ],
+        "origin": [
+          651,
+          634.4,
+          607.1,
+          585.1,
+          642.2,
+          613,
+          605.2
+        ],
+        "ready": [
+          653,
+          636.1,
+          608.9,
+          587.2,
+          644,
+          614.9,
+          607
+        ],
+        "fcp": [
+          140,
+          128,
+          132,
+          128,
+          136,
+          128,
+          128
+        ]
+      },
+      "warm": {
+        "shaderWait": [
+          0,
+          0.1,
+          0.2,
+          0.1,
+          0.1,
+          0,
+          0.4
+        ],
+        "longestTask": [
+          69,
+          57,
+          68,
+          56,
+          57,
+          66,
+          59
+        ],
+        "brand-core": [
+          145.1,
+          298.4,
+          341.5,
+          287.1,
+          293.6,
+          147.2,
+          335.3
+        ],
+        "origin": [
+          161.9,
+          312.5,
+          355.4,
+          302.1,
+          308.6,
+          165.4,
+          349.8
+        ],
+        "ready": [
+          163.8,
+          314.1,
+          356.9,
+          303.8,
+          310.6,
+          167,
+          351.6
+        ],
+        "fcp": [
+          88,
+          244,
+          64,
+          236,
+          240,
+          92,
+          76
+        ]
+      }
+    }
+  },
+  "matches": {
+    "performanceOnly": {
+      "screenshots": 44,
+      "markup": 2,
+      "differences": 0
+    },
+    "silent": {
+      "screenshots": 22,
+      "markup": 2,
+      "differences": 0
+    }
+  },
+  "baselineHashes": {
+    "1440-markup": "b34925600d79d31140b47aa6e8cb11d48331483f483712730c914285594c33ac",
+    "1440-enter": "57813cc93b01b82210156b82b497dcf389e8247d0f9a00485ca83b57a1620186",
+    "1440-enter-silent": "4bdbdedd910fff8eee7fcf750598ff98defbe16c2e64dd1452ee3ac3937ff8ac",
+    "1440-assembly": "e3a4bce79f2bc0a89dbb6472ab5f72c578c4183e8640e2ada2abc22ce43f2329",
+    "1440-assembly-silent": "3bbb82e0172443569eac2910a9b725fd3e88987ff3f852980f11bc3c02486121",
+    "1440-lock": "f4e90914aafee7c5a4f1c76dc71aa110a45831e75d1079de9dcc9940d47e800f",
+    "1440-lock-silent": "f31859c4080f8f2165087c15f245ae1b90dd2a78da8aa58045dac12e4bb68b09",
+    "1440-home": "14db51fcea3a77aa686b65ad4ae04d76942d13e238b1cfc32457e7723112995d",
+    "1440-home-silent": "0357d39b1ed8e6127f3a6769fcdb841f9a9ba21cfce9059079e16eb65f17305d",
+    "1440-glint": "382b80a8133160a3fafefe47cc4be8d36b6addaebfbca327859660bdf5ba1992",
+    "1440-glint-silent": "9a5400eef1b4bdb20d8783fafc20b9a8908961d35e682e689d15d587045717b1",
+    "1440-depart": "0d1cf8a22e36f315b08c2c1dadf9bf878a28f20b248e9656788a7fdfac394f99",
+    "1440-depart-silent": "5389b63e5ff37679df86cb7a22ae2be0bb8c5f8fdac3f226f805741721599291",
+    "1440-earth": "b43ff34b38e042e4d747f8ce3ec9d51e8ac56828cbea22ffd28a5d79e3826931",
+    "1440-earth-silent": "69fc9690c40a5f5af09c045b2b92a02f3adee60da4cdd5e223a75b6ff6118dbf",
+    "1440-handoff": "6b7065feaefdeaabb015d5325c793d80c35ec5780ddb713b784bf0651f216e72",
+    "1440-handoff-silent": "e3fd0a42d1a9be6e15172cde3eb77e377f088b340cdf7e0cdf9242948152da19",
+    "1440-projects": "dbae8edf4064431315bb8c3e779f938298b5c2413959b58e5e99958c5dff23a6",
+    "1440-projects-silent": "410c1921a0fea9741a65206d0cc8e5f12577974788225e4497fcd08ddd864987",
+    "1440-return": "014f041f983ffe3ab96e50328cd637146c3b759bfd5e6002e93e9172937180d1",
+    "1440-return-silent": "5c78874d4f843740d1cdcf5f50efdfdebe60836b941a79f39e527cc55f938442",
+    "1440-back": "f7c75922960ec5f1b6f48773b4f2ed91aa8aa585c8858dcc651bacb5649e0853",
+    "1440-back-silent": "30d96059a9fada1e1f71a126ae426daf0d98bd3fbb5e80f08ac930e6405edfef",
+    "390-markup": "10b2d90468018f0924aec297a0f3dd58acd179a84daeb8830acbc2418227df32",
+    "390-enter": "5046f69c66ae96401628dec06a0e61f4093594b1165f37ae049f0fb732f0e036",
+    "390-enter-silent": "024324450208d32b3f6f365ae95f8504decdee5e3a1b6607c3b3ec3cdc2692c5",
+    "390-assembly": "dfe3906422572805d4e804138bd92d5ea6af2bd1f86819f1c1e3bff6a6d3a2a4",
+    "390-assembly-silent": "e28ce6f269de256256950b8800e7843ae819d77f85949de131a3c4c639c57508",
+    "390-lock": "af2f9b41e72f6fa2882c181e3791e79133417aa9ef80fb661a296d74436dc0ef",
+    "390-lock-silent": "5226733ede0772d4aa5969a743d4909fe2ff1bfa0c9f94d44e4cd52bf8013e94",
+    "390-home": "673b1eed46e58a39ece97192dc98725aa2aac9f0728c239931f4fd8452349990",
+    "390-home-silent": "2d57357b2bbec0976281d874ec2ab988ac7b79bc848af55bf051ed3173863a5b",
+    "390-glint": "92cb041589eb7c003226bc1b2d3ee1b6cede545cd7dc892ebe3015bc8d8ad16c",
+    "390-glint-silent": "c702bda6b8f65292bda10e2ef6ce5f90f4d8e8fdfd977a30df019131efdfd0d0",
+    "390-depart": "db6abdd1bd944df08a190bd28e9af04e5628d459635fac8c34bb5089298233f9",
+    "390-depart-silent": "fbecd32f2ab624676ba768a71e8765172da6a0cefea653f97c9dfaf7f63e6596",
+    "390-earth": "6a01ae1c9b8df84cf0aa67d30074316a54663e33f1124c21aff332061d2371ea",
+    "390-earth-silent": "c2417d1c2cc92cda7e601fca2e7e38cbbdebfcf365130fe146f579aed442d9b3",
+    "390-handoff": "84e201db3ebd72c6977196de1beb1f4629888a385de09ecc6d39b7871502d108",
+    "390-handoff-silent": "5b2cf81fe1e527e5b27a5d3956b0903b6fa1883575b127233be9a23a64743c8c",
+    "390-projects": "1e90585dc3db6266200ba77532bdebc8cfca8b55a313887cd02e85ea7308bca5",
+    "390-projects-silent": "86f3b24c2bf880f47b2f32aed7ce83fc9a6a74887af1a9934a98835ee0dfa79e",
+    "390-return": "28efa4e0c50778ed2fd74db04eb199cc21fb6305800686b00a4592bce81b5ecb",
+    "390-return-silent": "09da0bfcd9aba61ba410f3ca90264417f088ff6acaebf7caa0e4a3fd0044402b",
+    "390-back": "ea498294c402b04ef32ba6650665cda6e83a6a384cf3d49355344b3eb85a3ca9",
+    "390-back-silent": "390fd2a61b7d6b9ec2c4b7e04e218881075492b21afa7c2e90d0514085aef4b2"
+  },
+  "navigationChecks": {
+    "errors": [],
+    "report": [
+      {
+        "width": 1440,
+        "motion": "no-preference",
+        "before": {
+          "origin": 1501,
+          "webgl": 0,
+          "brand-core": 1622
+        },
+        "atProjects": {
+          "origin": 1768,
+          "webgl": 154,
+          "brand-core": 2125
+        },
+        "audioCalls": 0
+      },
+      {
+        "width": 390,
+        "motion": "no-preference",
+        "before": {
+          "origin": 1497,
+          "webgl": 0,
+          "brand-core": 1623
+        },
+        "atProjects": {
+          "origin": 1674,
+          "webgl": 228,
+          "brand-core": 2026
+        },
+        "audioCalls": 0
+      },
+      {
+        "width": 320,
+        "motion": "reduce",
+        "before": {
+          "origin": 0,
+          "webgl": 0,
+          "brand-core": 0
+        },
+        "atProjects": {
+          "origin": 0,
+          "webgl": 0,
+          "brand-core": 0
+        },
+        "audioCalls": 0
+      }
+    ]
+  }
+}
